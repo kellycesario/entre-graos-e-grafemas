@@ -21,13 +21,13 @@ interface Partner {
   name: string
   role: string
   description: string
-  image: {
-    image: { url: string }
-    imageDescription: string
-  }
-  socialNetworkCollection: {
-    items: SocialNetwork[]
-  }
+  image?: {
+    image?: { url?: string } | null
+    imageDescription?: string | null
+  } | null
+  socialNetworkCollection?: {
+    items?: SocialNetwork[]
+  } | null
 }
 
 export interface PartnersWrapperProps {
@@ -49,7 +49,7 @@ export const PartnersWrapper = ({
     return partnersCategories[currentLanguage!]?.[category] || category
   }
 
-  const groupedPartners = partners!.reduce(
+  const groupedPartners = (partners ?? []).reduce(
     (acc, partner) => {
       const { category } = partner
       if (!acc[category]) {
@@ -128,9 +128,9 @@ export const PartnersWrapper = ({
                     name={partner.name}
                     role={partner.role}
                     description={partner.description}
-                    image={partner.image.image.url}
-                    imageDescription={partner.image.imageDescription}
-                    socialNetwork={partner.socialNetworkCollection.items}
+                    image={partner.image?.image?.url}
+                    imageDescription={partner.image?.imageDescription ?? ''}
+                    socialNetwork={partner.socialNetworkCollection?.items ?? []}
                   />
                 </SwiperSlide>
               ))}

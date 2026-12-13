@@ -15,7 +15,8 @@ interface ArticleHeroProps {
   author?: string
   date?: string
   image?: string
-  alt: string
+  alt?: string | null
+  breadcrumb?: string | null
   locale: 'pt-BR' | 'en-US'
 }
 
@@ -25,6 +26,7 @@ export const ArticleHero = ({
   date,
   image,
   alt,
+  breadcrumb,
   locale,
 }: ArticleHeroProps) => {
   const pathname = usePathname()
@@ -56,7 +58,7 @@ export const ArticleHero = ({
         {image && (
           <Image
             src={image}
-            alt={alt}
+            alt={alt ?? title ?? ''}
             width={1106}
             height={400}
             priority
@@ -72,7 +74,11 @@ export const ArticleHero = ({
         />
       </div>
       <div className={styles.hero__heading}>
-        <Breadcrumb pathname={pathname} locale={locale} />
+        <Breadcrumb
+          pathname={pathname}
+          locale={locale}
+          lastItemLabel={breadcrumb}
+        />
         <Heading
           level="1"
           weight="800"
@@ -84,15 +90,19 @@ export const ArticleHero = ({
       </div>
       <div className={styles.hero__infoContainer}>
         <div className={styles.hero__info}>
-          <Text className={styles.hero__author} weight="700" color="gunmetal">
-            {locale === 'pt-BR'
-              ? `Escrito por ${author}`
-              : `Written by ${author}`}
-          </Text>
-          <LocalIcon icon="line-02" width={1} height={40} />
-          <Text color="gunmetal" align="right" className={styles.hero__date}>
-            {date}
-          </Text>
+          {author && (
+            <Text className={styles.hero__author} weight="700" color="gunmetal">
+              {locale === 'pt-BR'
+                ? `Escrito por ${author}`
+                : `Written by ${author}`}
+            </Text>
+          )}
+          {author && date && <LocalIcon icon="line-02" width={1} height={40} />}
+          {date && (
+            <Text color="gunmetal" align="right" className={styles.hero__date}>
+              {date}
+            </Text>
+          )}
         </div>
         <SocialIcons
           backgroundColor="black"

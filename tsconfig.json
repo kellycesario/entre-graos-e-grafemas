@@ -17,19 +17,18 @@
         "name": "next"
       }
     ],
-   "baseUrl": "./src/",
     "paths": {
-      "@/*": ["./*"],
-      "@/vacuum/*": ["components/vacuum/*"],
-      "@/ions/*": ["components/ions/*"],
-      "@/atoms/*": ["components/atoms/*"],
-      "@/molecules/*": ["components/molecules/*"],
-      "@/organisms/*": ["components/organisms/*"],
-      "@/styles/*": ["styles/*"],
-      "@/storybook-docs/*":["storybook-docs/*"],
-      "@/utils/*": ["utils/*"],
-      "@/data/*": ["data/*"],
-      "@/api/*": ["api/*"]
+      "@/*": ["./src/*"],
+      "@/vacuum/*": ["./src/components/vacuum/*"],
+      "@/ions/*": ["./src/components/ions/*"],
+      "@/atoms/*": ["./src/components/atoms/*"],
+      "@/molecules/*": ["./src/components/molecules/*"],
+      "@/organisms/*": ["./src/components/organisms/*"],
+      "@/styles/*": ["./src/styles/*"],
+      "@/storybook-docs/*": ["./src/storybook-docs/*"],
+      "@/utils/*": ["./src/utils/*"],
+      "@/data/*": ["./src/data/*"],
+      "@/api/*": ["./src/api/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/api/graphqlFields.js"],

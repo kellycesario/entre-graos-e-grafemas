@@ -124,4 +124,101 @@
     @include layoutDefault();
     @include defaultText();
   }
+
+  &__pdfCard {
+    border: 0.1rem solid rgba($gunmetal, 0.15);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background-color: $light-gray;
+    margin: 1rem 0;
+  }
+
+  &__pdfHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding: 1.6rem 2rem;
+    background-color: $white;
+    border-bottom: 0.1rem solid rgba($gunmetal, 0.1);
+
+    @include screen-size('tablet') {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__pdfInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  &__pdfIcon {
+    color: $cordovan;
+    flex-shrink: 0;
+  }
+
+  &__pdfTitle {
+    font-weight: 700;
+    color: $gunmetal;
+    margin: 0;
+  }
+
+  &__pdfMeta {
+    font-size: 1.3rem;
+    color: $gray;
+  }
+
+  &__pdfActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &__pdfButton,
+  &__pdfButtonSecondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  &__pdfButton {
+    background-color: $cordovan;
+    color: $white !important;
+  }
+
+  &__pdfButtonSecondary {
+    background-color: transparent;
+    color: $cordovan !important;
+    border: 0.1rem solid $cordovan;
+  }
+
+  &__pdfViewer {
+    width: 100%;
+    height: 45rem;
+    border: 0;
+    display: block;
+
+    @include screen-size('desktop') {
+      height: 65rem;
+    }
+  }
+
+  &__embeddedImage {
+    width: 100%;
+    height: auto;
+    border-radius: 0.8rem;
+    object-fit: cover;
+  }
 }

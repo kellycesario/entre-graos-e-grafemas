@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import { notFound } from 'next/navigation'
 import { getArticle } from '@/api/contentful'
 import { extractImages, hasImages } from '@/api/contentfulGlobalFunctions'
 import { ArticleHero } from '@/organisms/ArticleHero'
@@ -19,14 +20,16 @@ export async function generateMetadata({
   const requestHeaders = headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
   const article = await getArticle('blogPost', params.slug, 1, false, locale)
-  const pageTitle = `${article.title} - Blog | eLinC`
-  const pageDescription = `${article.description.substring(0, 160)}`
+  const pageTitle = `${article?.title ?? 'Blog'} - Blog | eLinC`
+  const pageDescription = article?.description
+    ? article.description.substring(0, 160)
+    : ''
 
   return {
     title: pageTitle,
     description: pageDescription,
-    keywords: article.tag,
-    authors: [{ name: article.author }],
+    keywords: article?.tag,
+    authors: article?.author ? [{ name: article.author }] : [],
   }
 }
 
@@ -36,7 +39,10 @@ export default async function Article({ params }: Readonly<ArticleProps>) {
   const navigationItems = navigation[locale]
 
   const article = await getArticle('blogPost', params.slug, 1, false, locale)
-  const items = article.contentCollection?.items || []
+  if (!article?.title) {
+    notFound()
+  }
+  const items = article.contentCollection?.items?.filter(Boolean) || []
 
   return (
     <>
@@ -47,12 +53,13 @@ export default async function Article({ params }: Readonly<ArticleProps>) {
           date={article.date}
           image={article.image?.url}
           alt={article.imageDescription}
+          breadcrumb={article.breadcrumb}
           locale={locale}
         />
 
         {items.map((item: any, index: number) => {
-          const content = item.content || {}
-          const galleryTypeName = item.gallery ? item.gallery.__typename : null
+          const content = item?.content || {}
+          const galleryTypeName = item?.gallery ? item.gallery.__typename : null
           const imagesV1 =
             galleryTypeName === 'GalleryV1' ? extractImages(item.gallery) : []
           const imagesV2 =
@@ -64,8 +71,12 @@ export default async function Article({ params }: Readonly<ArticleProps>) {
                 content={content}
                 imagesV1={imagesV1}
                 imagesV2={imagesV2}
-                hasImagesV1={hasImages(item.gallery)}
-                hasImagesV2={hasImages(item.gallery)}
+                hasImagesV1={
+                  galleryTypeName === 'GalleryV1' && hasImages(item.gallery)
+                }
+                hasImagesV2={
+                  galleryTypeName === 'GalleryV2' && hasImages(item.gallery)
+                }
                 locale={locale}
               />
             </section>

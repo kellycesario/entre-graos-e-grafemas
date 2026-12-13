@@ -1,6 +1,7 @@
 .breadcrumb {
   &__list {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     font-weight: 700;
     font-size: 1.4rem;
@@ -17,6 +18,10 @@
     gap: 0.5rem;
     text-transform: capitalize;
     @include inter();
+
+    &--custom {
+      text-transform: none;
+    }
 
     &:hover {
       font-weight: 800;

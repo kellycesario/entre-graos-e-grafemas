@@ -4,7 +4,7 @@ import { limitText } from '@/utils/limitText/limitText'
 import styles from './styles.module.scss'
 
 export interface CardProps {
-  image: { url: string }
+  image?: { url?: string } | null
   tag?: string
   title?: string
   description?: string
@@ -46,7 +46,7 @@ export const CardArticle = ({
     <Link href={`${projectTranslated}/${slug}/`} className={cardStyle}>
       <article
         className={styles.card__image}
-        style={{ backgroundImage: `url(${image.url})` }}
+        style={{ backgroundImage: image?.url ? `url(${image.url})` : 'none' }}
       />
       <div className={styles.card__textContainer}>
         <Tag backgroundColor="white" color="gunmetal" hasBackgroundColor={true}>

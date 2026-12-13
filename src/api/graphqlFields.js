@@ -45,6 +45,7 @@ export const BLOG_POST_GRAPHQL_FIELDS = `
   tag
   project
   slug
+  breadcrumb
   imageDescription
   image {
     url
@@ -53,6 +54,34 @@ export const BLOG_POST_GRAPHQL_FIELDS = `
     items {
       content {
         json
+        links {
+          assets {
+            block {
+              sys {
+                id
+              }
+              url
+              title
+              description
+              contentType
+              fileName
+              size
+              width
+              height
+            }
+            hyperlink {
+              sys {
+                id
+              }
+              url
+              title
+              description
+              contentType
+              fileName
+              size
+            }
+          }
+        }
       }
       gallery {
         __typename
@@ -98,6 +127,7 @@ export const BLOG_POST_GRAPHQL_FIELDS_SUMMARY = `
   tag
   project
   slug
+  breadcrumb
   imageDescription
   image {
     url

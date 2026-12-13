@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -10,16 +11,19 @@ import { getLocale } from '@/utils/getLocale/getLocale'
 import { navigation } from '@/data/translations/layout'
 
 interface ArticleProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
 
 export async function generateMetadata({
   params,
 }: ArticleProps): Promise<Metadata> {
+  const { slug } = await params
+
   const requestHeaders = headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
-  const article = await getArticle('blogPost', params.slug, 1, false, locale)
+
+  const article = await getArticle('blogPost', slug, 1, false, locale)
   const pageTitle = `${article?.title ?? 'Blog'} - Blog | eLinC`
   const pageDescription = article?.description
     ? article.description.substring(0, 160)
@@ -34,14 +38,18 @@ export async function generateMetadata({
 }
 
 export default async function Article({ params }: Readonly<ArticleProps>) {
+  const { slug } = await params
+
   const requestHeaders = headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
   const navigationItems = navigation[locale]
 
-  const article = await getArticle('blogPost', params.slug, 1, false, locale)
+  const article = await getArticle('blogPost', slug, 1, false, locale)
+
   if (!article?.title) {
     notFound()
   }
+
   const items = article.contentCollection?.items?.filter(Boolean) || []
 
   return (
@@ -59,9 +67,13 @@ export default async function Article({ params }: Readonly<ArticleProps>) {
 
         {items.map((item: any, index: number) => {
           const content = item?.content || {}
-          const galleryTypeName = item?.gallery ? item.gallery.__typename : null
+          const galleryTypeName = item?.gallery
+            ? item.gallery.__typename
+            : null
+
           const imagesV1 =
             galleryTypeName === 'GalleryV1' ? extractImages(item.gallery) : []
+
           const imagesV2 =
             galleryTypeName === 'GalleryV2' ? extractImages(item.gallery) : []
 
@@ -83,6 +95,7 @@ export default async function Article({ params }: Readonly<ArticleProps>) {
           )
         })}
       </main>
+
       <Footer
         hasCTA={true}
         backgroundImage="/images/coffee/9.png"

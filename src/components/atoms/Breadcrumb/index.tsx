@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { IconChevronRight } from '@tabler/icons-react'
+import { EN_PREFIX, isEnglishPath } from '@/utils/localePaths/localePaths'
 import styles from './styles.module.scss'
 
 export interface BreadcrumbItem {
@@ -20,11 +21,16 @@ export const Breadcrumb = ({
   lastItemLabel,
 }: BreadcrumbProps) => {
   const createBreadcrumbItems = (path: string) => {
-    const segments = path.split('/').filter(Boolean)
+    const isEnglish = isEnglishPath(path)
+    const base = isEnglish ? EN_PREFIX : ''
+    const segments = path
+      .split('/')
+      .filter(Boolean)
+      .slice(isEnglish ? 1 : 0)
     const items: BreadcrumbItem[] = [
       {
         label: locale === 'pt-BR' ? 'Início' : 'Home',
-        path: '/',
+        path: base || '/',
       },
     ]
 
@@ -37,7 +43,7 @@ export const Breadcrumb = ({
         isLast && customLabel
           ? customLabel
           : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
-      const fullPath = '/' + segments.slice(0, index + 1).join('/')
+      const fullPath = base + '/' + segments.slice(0, index + 1).join('/')
       items.push({
         label: formattedLabel,
         path: fullPath,

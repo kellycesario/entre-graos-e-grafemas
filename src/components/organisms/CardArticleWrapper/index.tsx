@@ -9,6 +9,7 @@ import { Text } from '@/atoms/Text'
 import { Search } from '@/molecules/Search'
 import { CardArticle, CardProps } from '@/molecules/CardArticle'
 import { Pagination } from '@/molecules/Pagination'
+import { toInternalPath } from '@/utils/localePaths/localePaths'
 
 import styles from './styles.module.scss'
 
@@ -57,7 +58,7 @@ export const CardArticleWrapper = ({
     setCurrentPage(page)
   }
 
-  const pathname = usePathname()
+  const pathname = toInternalPath(usePathname())
 
   let dynamicIcon = null
   let paginationColor = ''
@@ -68,7 +69,7 @@ export const CardArticleWrapper = ({
   } else if (pathname === '/alegria') {
     dynamicIcon = IconBooks
     paginationColor = '#177f9c'
-  } else if (pathname === '/pesquisas' || pathname === '/research') {
+  } else if (pathname === '/pesquisas') {
     dynamicIcon = IconLayoutGridAdd
     paginationColor = '#5c6b6b'
   }

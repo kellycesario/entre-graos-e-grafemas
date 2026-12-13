@@ -1,6 +1,7 @@
 import { IconArrowRight } from '@tabler/icons-react'
 import { LocalIcon } from '@/ions/LocalIcon'
 import { Button } from '@/atoms/Button'
+import { localizePath } from '@/utils/localePaths/localePaths'
 import styles from './styles.module.scss'
 
 interface ContactMeCTAProps {
@@ -46,7 +47,7 @@ export const ContactMeCTA = ({
         iconColor="#FFFFFF"
         iconSize={24}
         iconPosition="right"
-        href={locale === 'pt-BR' ? '/contato' : '/contact-me'}
+        href={localizePath('/contato', locale)}
         isButton={false}
         variant="secondary"
         secondaryColor="#FFFFFF"

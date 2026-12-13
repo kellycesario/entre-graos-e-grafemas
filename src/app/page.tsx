@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { getAllEntries } from '@/api/contentful'
 import { Hero } from '@/organisms/Hero'
@@ -6,7 +7,9 @@ import { ProjectsCTA } from '@/organisms/ProjectsCTA'
 import { CardBannerWrapper } from '@/organisms/CardBannerWrapper'
 import { Footer } from '@/organisms/Footer'
 import { getLocale } from '@/utils/getLocale/getLocale'
-import { navigation } from '@/data/translations/layout'
+import { localizePath } from '@/utils/localePaths/localePaths'
+import { navigation, metadataTranslations } from '@/data/translations/layout'
+import { buildMetadata } from '@/utils/seo/buildMetadata'
 import {
   recentVideosWrapperTranslations,
   elincTranslations,
@@ -17,8 +20,16 @@ import {
 } from '@/data/translations/homepage'
 import styles from './homepage.module.scss'
 
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers()
+  const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
+  const { title, description } = metadataTranslations[locale]
+
+  return buildMetadata({ title, description, path: '/', locale })
+}
+
 export default async function Home() {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
 
   const hero = heroTranslations[locale]
@@ -59,7 +70,7 @@ export default async function Home() {
           text={elinc.text}
           firstButtonLabel={elinc.firstButtonLabel}
           secondButtonLabel={elinc.secondButtonLabel}
-          firstButtonHref="/elinc"
+          firstButtonHref={localizePath('/elinc', locale)}
           secondButtonHref="https://www.elincpucminas.com/"
           direction="row-reverse"
         />
@@ -68,7 +79,7 @@ export default async function Home() {
           text={alegria.text}
           firstButtonLabel={alegria.firstButtonLabel}
           secondButtonLabel={alegria.secondButtonLabel}
-          firstButtonHref="/alegria"
+          firstButtonHref={localizePath('/alegria', locale)}
           secondButtonHref="https://proex.pucminas.br/2022/11/07/alegria-aprendizagem-de-leitura-e-escrita-gerando-respeito-inclusao-e-autonomia/"
           direction="row"
           hasAnimation={true}
@@ -79,7 +90,7 @@ export default async function Home() {
           title={pesquisas.title}
           text={pesquisas.text}
           firstButtonLabel={pesquisas.firstButtonLabel}
-          firstButtonHref={locale === 'pt-BR' ? '/pesquisas' : '/research'}
+          firstButtonHref={localizePath('/pesquisas', locale)}
           secondButtonHref=""
           direction="row-reverse"
         />

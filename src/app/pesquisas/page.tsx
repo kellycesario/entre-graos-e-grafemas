@@ -9,6 +9,7 @@ import { ContactMeCTA } from '@/organisms/ContactMeCTA'
 import { MoreProjects } from '@/organisms/MoreProjects'
 import { Footer } from '@/organisms/Footer'
 import { getLocale } from '@/utils/getLocale/getLocale'
+import { buildMetadata } from '@/utils/seo/buildMetadata'
 import {
   navigation,
   projectsListTranslations,
@@ -24,7 +25,7 @@ interface ArticleProject {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
   const hero = heroTranslations[locale]
 
@@ -32,14 +33,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const pageTitle = `${hero.title} - ${pageSuffix}`
   const pageDescription = `${hero.text!.substring(0, 160)}`
 
-  return {
+  return buildMetadata({
     title: pageTitle,
     description: pageDescription,
-  }
+    path: '/pesquisas',
+    locale,
+  })
 }
 
 export default async function Research() {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
 
   const hero = heroTranslations[locale]
@@ -52,11 +55,7 @@ export default async function Research() {
   const articles = await getAllEntries('blogPost', 100, false, true, locale)
   const filteredArticles = articles.filter((article: ArticleProject) => {
     const project = article.project as
-      | 'pesquisas'
-      | 'research'
-      | 'elinc'
-      | 'alegria'
-      | undefined
+      'pesquisas' | 'research' | 'elinc' | 'alegria' | undefined
 
     if (locale === 'pt-BR') {
       return project === 'pesquisas'
@@ -112,7 +111,7 @@ export default async function Research() {
           cta={moreProjects.cta}
         />
       </main>
-      <Footer navigationItems={navigationItems} />
+      <Footer navigationItems={navigationItems} locale={locale} />
     </>
   )
 }

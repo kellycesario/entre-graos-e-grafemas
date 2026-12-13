@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { LocalIcon } from '@/ions/LocalIcon'
+import { localizePath } from '@/utils/localePaths/localePaths'
 
 interface LogoProps {
   locale?: 'pt-BR' | 'en-US'
@@ -28,7 +29,7 @@ export const Logo = ({ locale = 'pt-BR' }: LogoProps) => {
   const ariaLabel = locale === 'pt-BR' ? 'Início' : 'Homepage'
 
   return (
-    <Link href="/" aria-label={ariaLabel}>
+    <Link href={localizePath('/', locale)} aria-label={ariaLabel}>
       {isMobileScreen ? (
         <LocalIcon icon="logo-mobile" width={106} height={34} />
       ) : (

@@ -39,3 +39,7 @@ next-env.d.ts
 # storybook
 *storybook.log
 /storybook-static
+
+# mise
+
+*.mise.toml

@@ -5,39 +5,13 @@ import path from 'path'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
+// O idioma é resolvido por src/middleware.ts (prefixo /en), não pelo i18n do Pages Router.
 const nextConfig = {
-  i18n: {
-    locales: ['pt-BR', 'en-US'],
-    defaultLocale: 'pt-BR',
-    localeDetection: false,
-  },
-  async rewrites() {
-    return [
-      {
-        source: '/about-me',
-        destination: '/sobre-mim',
-      },
-      {
-        source: '/research',
-        destination: '/pesquisas',
-      },
-      {
-        source: '/research/:slug',
-        destination: '/pesquisas/:slug',
-      },
-      {
-        source: '/partnerships',
-        destination: '/parcerias',
-      },
-      {
-        source: '/contact-me',
-        destination: '/contato',
-      },
-    ];
-  },
   sassOptions: {
     includePaths: [path.join(__dirname, '.src/styles')],
     prependData: `@import "./src/styles/index.scss";`,
+    // Silencia avisos de @import/map-get até migrar para @use/map.get
+    silenceDeprecations: ['import', 'global-builtin'],
   },
   images: {
     formats: ['image/avif', 'image/webp'],

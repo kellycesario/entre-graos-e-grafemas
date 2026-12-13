@@ -7,6 +7,7 @@ import { RecentVideosWrapper } from '@/organisms/RecentVideosWrapper'
 import { Curiosities } from '@/organisms/Curiosities'
 import { Footer } from '@/organisms/Footer'
 import { getLocale } from '@/utils/getLocale/getLocale'
+import { buildMetadata } from '@/utils/seo/buildMetadata'
 import { navigation } from '@/data/translations/layout'
 import {
   recentVideosWrapperTranslations,
@@ -14,7 +15,7 @@ import {
 } from '@/data/translations/sobre-mim'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
   const hero = heroTranslations[locale]
 
@@ -22,14 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const pageTitle = `${hero.title} - ${pageSuffix}`
   const pageDescription = `${hero.text!.substring(0, 160)}`
 
-  return {
+  return buildMetadata({
     title: pageTitle,
     description: pageDescription,
-  }
+    path: '/sobre-mim',
+    locale,
+  })
 }
 
 export default async function AboutMePage() {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
 
   const hero = heroTranslations[locale]

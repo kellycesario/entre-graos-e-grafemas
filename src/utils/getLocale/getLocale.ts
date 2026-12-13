@@ -1,16 +1,7 @@
+/**
+ * O idioma vem da URL (prefixo /en, definido no middleware via x-locale).
+ * Sem o header, cai em pt-BR, que é o idioma padrão e o que os crawlers veem.
+ */
 export function getLocale(headers: Headers): string {
-  const locale = headers.get('accept-language')?.split(',')[0] ?? 'pt-BR'
-  const allowedLocales = ['pt-BR', 'en-US']
-
-  let finalLocale
-
-  if (locale.startsWith('en')) {
-    finalLocale = 'en-US'
-  } else if (allowedLocales.includes(locale)) {
-    finalLocale = locale
-  } else {
-    finalLocale = 'en-US'
-  }
-
-  return finalLocale
+  return headers.get('x-locale') === 'en-US' ? 'en-US' : 'pt-BR'
 }

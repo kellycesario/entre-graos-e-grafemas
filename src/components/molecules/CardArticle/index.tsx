@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Tag } from '@/atoms/Tag'
 import { limitText } from '@/utils/limitText/limitText'
+import { localizePath } from '@/utils/localePaths/localePaths'
 import styles from './styles.module.scss'
 
 export interface CardProps {
@@ -40,10 +41,12 @@ export const CardArticle = ({
   }
 
   const projectTranslated = projectSlug(project)
-  console.log(projectTranslated)
 
   return (
-    <Link href={`${projectTranslated}/${slug}/`} className={cardStyle}>
+    <Link
+      href={localizePath(`/${projectTranslated}/${slug}`, locale)}
+      className={cardStyle}
+    >
       <article
         className={styles.card__image}
         style={{ backgroundImage: image?.url ? `url(${image.url})` : 'none' }}

@@ -6,6 +6,7 @@ import { Text } from '@/atoms/Text'
 import { Button } from '@/atoms/Button'
 import { Heading } from '@/atoms/Heading'
 import { Breadcrumb } from '@/atoms/Breadcrumb'
+import { localizePath } from '@/utils/localePaths/localePaths'
 import styles from './styles.module.scss'
 
 export interface HeroProps {
@@ -28,7 +29,7 @@ export const Hero = ({
   locale,
 }: HeroProps) => {
   const pathname = usePathname()
-  const contactLink = locale === 'pt-BR' ? '/contato' : '/contact-me'
+  const contactLink = localizePath('/contato', locale ?? 'pt-BR')
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">

@@ -9,6 +9,7 @@ import { ContactMeCTA } from '@/organisms/ContactMeCTA'
 import { MoreProjects } from '@/organisms/MoreProjects'
 import { Footer } from '@/organisms/Footer'
 import { getLocale } from '@/utils/getLocale/getLocale'
+import { buildMetadata } from '@/utils/seo/buildMetadata'
 import {
   navigation,
   projectsListTranslations,
@@ -25,21 +26,23 @@ interface ArticleProject {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
   const hero = heroTranslations[locale]
 
   const pageTitle = `${hero.title} - Blog | eLinC`
   const pageDescription = `${hero.text!.substring(0, 160)}`
 
-  return {
+  return buildMetadata({
     title: pageTitle,
     description: pageDescription,
-  }
+    path: '/elinc',
+    locale,
+  })
 }
 
 export default async function Elinc() {
-  const requestHeaders = headers()
+  const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
 
   const hero = heroTranslations[locale]
@@ -101,7 +104,7 @@ export default async function Elinc() {
           cta={moreProjects.cta}
         />
       </main>
-      <Footer navigationItems={navigationItems} />
+      <Footer navigationItems={navigationItems} locale={locale} />
     </>
   )
 }

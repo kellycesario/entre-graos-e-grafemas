@@ -37,6 +37,7 @@ content {
 export const BLOG_POST_GRAPHQL_FIELDS = `
   sys {
     id
+    publishedAt
   }
   title
   description
@@ -119,6 +120,7 @@ export const BLOG_POST_GRAPHQL_FIELDS = `
 export const BLOG_POST_GRAPHQL_FIELDS_SUMMARY = `
   sys {
     id
+    publishedAt
   }
   title
   description

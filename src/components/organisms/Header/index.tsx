@@ -7,6 +7,7 @@ import { IconMenu2, IconArrowRight, IconX } from '@tabler/icons-react'
 import { Logo } from '@/ions/Logo'
 import { Button } from '@/atoms/Button'
 import { NavigationItem } from '@/organisms/Footer'
+import { getAlternatePath, localizePath } from '@/utils/localePaths/localePaths'
 import styles from './styles.module.scss'
 
 interface HeaderProps {
@@ -39,6 +40,9 @@ export const Header = ({ locale, navigationItems }: HeaderProps) => {
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
+  const otherLocale = locale === 'pt-BR' ? 'en-US' : 'pt-BR'
+  const switchHref = getAlternatePath(pathname, otherLocale)
 
   const toggleNav = () => {
     setIsNavVisible((prev) => !prev)
@@ -99,6 +103,24 @@ export const Header = ({ locale, navigationItems }: HeaderProps) => {
                     </Link>
                   </li>
                 ))}
+                <li className={styles.header__item}>
+                  <Link
+                    href={switchHref}
+                    hrefLang={otherLocale}
+                    lang={otherLocale}
+                    className={styles.header__link}
+                    aria-label={
+                      locale === 'pt-BR'
+                        ? 'Read in English'
+                        : 'Ler em português'
+                    }
+                    onClick={() => {
+                      if (isMobileScreen) setIsNavVisible(false)
+                    }}
+                  >
+                    {locale === 'pt-BR' ? 'EN' : 'PT'}
+                  </Link>
+                </li>
               </ul>
               {!isMobileScreen && (
                 <>
@@ -109,11 +131,11 @@ export const Header = ({ locale, navigationItems }: HeaderProps) => {
                     label={locale === 'pt-BR' ? 'Sobre mim' : 'About me'}
                     variant="primary"
                     isButton={false}
-                    href={locale === 'pt-BR' ? '/sobre-mim' : '/about-me'}
+                    href={localizePath('/sobre-mim', locale)}
                     useButtonStyle={true}
                   />
                   <Button
-                    href={locale === 'pt-BR' ? '/contato' : '/contact-me'}
+                    href={localizePath('/contato', locale)}
                     label={
                       locale === 'pt-BR' ? 'Entre em contato' : 'Get in Touch'
                     }

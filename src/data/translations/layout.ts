@@ -12,13 +12,13 @@ export const navigation: Record<'pt-BR' | 'en-US', NavigationItem[]> = {
     { item: 'Entre em contato', href: '/contato' },
   ],
   'en-US': [
-    { item: 'Home', href: '/' },
-    { item: 'eLinC', href: '/elinc' },
-    { item: 'Alegria', href: '/alegria' },
-    { item: 'Research', href: '/research' },
-    { item: 'Partnerships', href: '/partnerships' },
-    { item: 'About me', href: '/about-me' },
-    { item: 'Get in Touch', href: '/contact-me' },
+    { item: 'Home', href: '/en' },
+    { item: 'eLinC', href: '/en/elinc' },
+    { item: 'Alegria', href: '/en/alegria' },
+    { item: 'Research', href: '/en/research' },
+    { item: 'Partnerships', href: '/en/partnerships' },
+    { item: 'About me', href: '/en/about-me' },
+    { item: 'Get in Touch', href: '/en/contact-me' },
   ],
 }
 
@@ -50,25 +50,25 @@ export const projectsListTranslations: Record<
     },
   ],
   'en-US': [
-    { projectName: 'eLinC', link: '/elinc', image: '/images/elinc/1.png' },
+    { projectName: 'eLinC', link: '/en/elinc', image: '/images/elinc/1.png' },
     {
       projectName: 'Alegria',
-      link: '/alegria',
+      link: '/en/alegria',
       image: '/images/alegria/1.jpg',
     },
     {
       projectName: 'My research',
-      link: '/research',
+      link: '/en/research',
       image: '/images/research/2.webp',
     },
     {
       projectName: 'A little bit more about me',
-      link: '/about-me',
+      link: '/en/about-me',
       image: '/images/about/1.webp',
     },
     {
       projectName: 'Partnerships',
-      link: '/partnerships',
+      link: '/en/partnerships',
       image: '/images/partnership/1.webp',
     },
   ],

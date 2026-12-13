@@ -1,6 +1,10 @@
 {
   "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -18,19 +22,50 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@/vacuum/*": ["./src/components/vacuum/*"],
-      "@/ions/*": ["./src/components/ions/*"],
-      "@/atoms/*": ["./src/components/atoms/*"],
-      "@/molecules/*": ["./src/components/molecules/*"],
-      "@/organisms/*": ["./src/components/organisms/*"],
-      "@/styles/*": ["./src/styles/*"],
-      "@/storybook-docs/*": ["./src/storybook-docs/*"],
-      "@/utils/*": ["./src/utils/*"],
-      "@/data/*": ["./src/data/*"],
-      "@/api/*": ["./src/api/*"]
-    }
+      "@/*": [
+        "./src/*"
+      ],
+      "@/vacuum/*": [
+        "./src/components/vacuum/*"
+      ],
+      "@/ions/*": [
+        "./src/components/ions/*"
+      ],
+      "@/atoms/*": [
+        "./src/components/atoms/*"
+      ],
+      "@/molecules/*": [
+        "./src/components/molecules/*"
+      ],
+      "@/organisms/*": [
+        "./src/components/organisms/*"
+      ],
+      "@/styles/*": [
+        "./src/styles/*"
+      ],
+      "@/storybook-docs/*": [
+        "./src/storybook-docs/*"
+      ],
+      "@/utils/*": [
+        "./src/utils/*"
+      ],
+      "@/data/*": [
+        "./src/data/*"
+      ],
+      "@/api/*": [
+        "./src/api/*"
+      ]
+    },
+    "target": "ES2017"
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/api/graphqlFields.js"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/api/graphqlFields.js"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

@@ -17,6 +17,16 @@ export function siteJsonLd(locale: Locale, description: string) {
         url: pageUrl('/sobre-mim', locale),
         sameAs: AUTHOR.sameAs,
         knowsAbout: AUTHOR.knowsAbout[locale],
+        jobTitle:
+          locale === 'pt-BR'
+            ? 'Professora de Letras e Pedagogia'
+            : 'Professor of Language Arts and Pedagogy',
+        affiliation: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Pontifícia Universidade Católica de Minas Gerais',
+          alternateName: 'PUC Minas',
+          url: 'https://www.pucminas.br/',
+        },
       },
       {
         '@type': 'WebSite',
@@ -59,7 +69,7 @@ export function articleJsonLd({
 
   return {
     '@context': CONTEXT,
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     '@id': `${url}#article`,
     mainEntityOfPage: url,
     url,

@@ -95,13 +95,13 @@ export const metadataTranslations: Record<
   Record<string, string>
 > = {
   'pt-BR': {
-    title: 'Entre grãos e grafemas por Arabie Bezri Hermont',
+    title: 'Arabie Bezri Hermont | Professora e pesquisadora em Linguística',
     description:
-      'Um blog, escrito por Arabie Bezri Hermont, dedicado ao estudo da Linguística, com artigos e reflexões sobre aquisição de linguagem, sintaxe, fonética, fonologia e outros temas essenciais para entender os fenômenos da linguagem humana.',
+      'Arabie Bezri Hermont é professora de Letras e Pedagogia na PUC Minas e pesquisadora em Linguística, sintaxe e aquisição da linguagem.',
   },
   'en-US': {
-    title: 'Between the brew and words by Arabie Bezri Hermont',
+    title: 'Arabie Bezri Hermont | Linguistics Professor and Researcher',
     description:
-      'A blog written by Arabie Bezri Hermont, dedicated to the study of Linguistics, with articles and reflections on language acquisition, syntax, phonetics, phonology, and other essential topics to understand human language phenomena.',
+      'Arabie Bezri Hermont teaches Language Arts and Pedagogy at PUC Minas and researches linguistics, syntax, and language acquisition.',
   },
 }

@@ -9,6 +9,7 @@ import { Footer } from '@/organisms/Footer'
 import { getLocale } from '@/utils/getLocale/getLocale'
 import { buildMetadata } from '@/utils/seo/buildMetadata'
 import { navigation } from '@/data/translations/layout'
+import { AUTHOR } from '@/lib/site'
 import {
   recentVideosWrapperTranslations,
   heroTranslations,
@@ -17,15 +18,16 @@ import {
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers()
   const locale = getLocale(requestHeaders) as 'pt-BR' | 'en-US'
-  const hero = heroTranslations[locale]
-
-  const pageSuffix = locale === 'pt-BR' ? 'Sobre mim' : 'About me'
-  const pageTitle = `${hero.title} - ${pageSuffix}`
-  const pageDescription = `${hero.text!.substring(0, 160)}`
 
   return buildMetadata({
-    title: pageTitle,
-    description: pageDescription,
+    title:
+      locale === 'pt-BR'
+        ? `${AUTHOR.name}: trajetória acadêmica e pesquisas`
+        : `${AUTHOR.name}: academic background and research`,
+    description:
+      locale === 'pt-BR'
+        ? `Conheça a trajetória de ${AUTHOR.name}, professora de Letras e Pedagogia na PUC Minas e doutora pela UFRJ, com pesquisas em Linguística.`
+        : `Meet ${AUTHOR.name}, a professor at PUC Minas with a PhD from UFRJ and research in Linguistics.`,
     path: '/sobre-mim',
     locale,
   })

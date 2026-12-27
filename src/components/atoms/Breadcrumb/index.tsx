@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { IconChevronRight } from '@tabler/icons-react'
-import { EN_PREFIX, isEnglishPath } from '@/utils/localePaths/localePaths'
+import {
+  toInternalPath,
+  type Locale,
+} from '@/utils/localePaths/localePaths'
 import styles from './styles.module.scss'
 
 export interface BreadcrumbItem {
@@ -11,7 +14,7 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   pathname: string
-  locale: 'pt-BR' | 'en-US'
+  locale: Locale
   lastItemLabel?: string | null
 }
 
@@ -21,29 +24,37 @@ export const Breadcrumb = ({
   lastItemLabel,
 }: BreadcrumbProps) => {
   const createBreadcrumbItems = (path: string) => {
-    const isEnglish = isEnglishPath(path)
-    const base = isEnglish ? EN_PREFIX : ''
-    const segments = path
+    const internalPath = toInternalPath(path)
+    const segments = internalPath
       .split('/')
       .filter(Boolean)
-      .slice(isEnglish ? 1 : 0)
     const items: BreadcrumbItem[] = [
       {
         label: locale === 'pt-BR' ? 'Início' : 'Home',
-        path: base || '/',
+        path: '/',
       },
     ]
 
     const customLabel = lastItemLabel?.trim()
+    const englishLabels: Record<string, string> = {
+      pesquisas: 'Research',
+      parcerias: 'Partnerships',
+      'sobre-mim': 'About me',
+      contato: 'Contact',
+    }
 
     segments.forEach((segment, index) => {
       const isLast = index === segments.length - 1
       const label = segment.replace(/-/g, ' ')
+      const defaultLabel =
+        locale === 'en-US' && englishLabels[segment]
+          ? englishLabels[segment]
+          : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
       const formattedLabel =
         isLast && customLabel
           ? customLabel
-          : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
-      const fullPath = base + '/' + segments.slice(0, index + 1).join('/')
+          : defaultLabel
+      const fullPath = '/' + segments.slice(0, index + 1).join('/')
       items.push({
         label: formattedLabel,
         path: fullPath,

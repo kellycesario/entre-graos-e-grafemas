@@ -34,15 +34,13 @@ export function toInternalPath(pathname: string): string {
   return '/' + [EN_TO_PT_SLUGS[first] ?? first, ...rest].join('/')
 }
 
-/** '/pesquisas/foo' + 'en-US' -> '/en/research/foo'; pt-BR permanece igual. */
+/** Mantém o caminho canônico independente do idioma exibido. */
 export function localizePath(
   internalPath: string,
-  locale: Locale = 'pt-BR'
+  _locale: Locale = 'pt-BR'
 ): string {
-  if (locale === 'pt-BR') return internalPath
-  const [first, ...rest] = internalPath.split('/').filter(Boolean)
-  if (!first) return EN_PREFIX
-  return EN_PREFIX + '/' + [PT_TO_EN_SLUGS[first] ?? first, ...rest].join('/')
+  void _locale
+  return toInternalPath(internalPath)
 }
 
 /** Caminho equivalente da página atual no outro idioma. */

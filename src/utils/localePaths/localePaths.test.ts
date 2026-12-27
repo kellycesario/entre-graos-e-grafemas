@@ -18,18 +18,19 @@ describe('localePaths', () => {
   })
 
   it('localiza caminhos internos', () => {
-    expect(localizePath('/', 'en-US')).toBe('/en')
-    expect(localizePath('/sobre-mim', 'en-US')).toBe('/en/about-me')
-    expect(localizePath('/pesquisas/a', 'en-US')).toBe('/en/research/a')
+    expect(localizePath('/', 'en-US')).toBe('/')
+    expect(localizePath('/sobre-mim', 'en-US')).toBe('/sobre-mim')
+    expect(localizePath('/pesquisas/a', 'en-US')).toBe('/pesquisas/a')
     expect(localizePath('/pesquisas/a', 'pt-BR')).toBe('/pesquisas/a')
+    expect(localizePath('/research/a', 'en-US')).toBe('/pesquisas/a')
     expect(localizePath('/contato')).toBe('/contato')
   })
 
-  it('gera o caminho equivalente no outro idioma', () => {
+  it('mantém caminhos canônicos ao trocar o idioma', () => {
     expect(getAlternatePath('/en/research', 'pt-BR')).toBe('/pesquisas')
-    expect(getAlternatePath('/pesquisas', 'en-US')).toBe('/en/research')
+    expect(getAlternatePath('/pesquisas', 'en-US')).toBe('/pesquisas')
     expect(getAlternatePath('/en', 'pt-BR')).toBe('/')
-    expect(getAlternatePath('/', 'en-US')).toBe('/en')
+    expect(getAlternatePath('/', 'en-US')).toBe('/')
   })
 
   it('identifica slugs antigos em inglês sem prefixo', () => {

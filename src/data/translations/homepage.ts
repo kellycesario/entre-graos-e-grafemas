@@ -108,7 +108,7 @@ export const cardBannerTranslations: Record<'pt-BR' | 'en-US', CardProps[]> = {
   'en-US': [
     {
       icon: IconPencil,
-      link: '/en/about-me',
+      link: '/sobre-mim',
       title: 'Want to know more about me?',
       titleColor: 'white',
       label: 'About Me',
@@ -118,7 +118,7 @@ export const cardBannerTranslations: Record<'pt-BR' | 'en-US', CardProps[]> = {
     },
     {
       icon: IconHeartHandshake,
-      link: '/en/partnerships',
+      link: '/parcerias',
       title: 'Want to know more about my partnerships?',
       titleColor: 'dim-gray',
       label: 'Partnerships',

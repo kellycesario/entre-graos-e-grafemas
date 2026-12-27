@@ -1,33 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server'
-import {
-  isEnglishPath,
-  isLegacyEnglishSlug,
-  toInternalPath,
-} from '@/utils/localePaths/localePaths'
+import { getLocale } from '@/utils/getLocale/getLocale'
+import { toInternalPath } from '@/utils/localePaths/localePaths'
 
 export const LOCALE_HEADER = 'x-locale'
 
 export function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl
+  const { pathname } = request.nextUrl
+  const canonicalPath = toInternalPath(pathname)
 
-  // URLs antigas em inglês sem prefixo (/research) -> /en/research
-  if (!isEnglishPath(pathname) && isLegacyEnglishSlug(pathname)) {
+  if (canonicalPath !== pathname) {
     const url = request.nextUrl.clone()
-    url.pathname = `/en${pathname}`
+    url.pathname = canonicalPath
     return NextResponse.redirect(url, 308)
   }
 
   const requestHeaders = new Headers(request.headers)
-
-  if (isEnglishPath(pathname)) {
-    requestHeaders.set(LOCALE_HEADER, 'en-US')
-    const url = request.nextUrl.clone()
-    url.pathname = toInternalPath(pathname)
-    url.search = search
-    return NextResponse.rewrite(url, { request: { headers: requestHeaders } })
-  }
-
-  requestHeaders.set(LOCALE_HEADER, 'pt-BR')
+  requestHeaders.delete(LOCALE_HEADER)
+  requestHeaders.set(LOCALE_HEADER, getLocale(requestHeaders))
   return NextResponse.next({ request: { headers: requestHeaders } })
 }
 

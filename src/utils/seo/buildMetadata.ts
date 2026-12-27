@@ -34,6 +34,10 @@ export function buildMetadata({
   const canonical = pageUrl(path, locale)
   const imageUrl = image.startsWith('http') ? image : absoluteUrl(image)
   const otherLocale: Locale = locale === 'pt-BR' ? 'en-US' : 'pt-BR'
+  const portugueseUrl = pageUrl(path, 'pt-BR')
+  const englishUrl = pageUrl(path, 'en-US')
+  const hasDistinctLocaleUrls = portugueseUrl !== englishUrl
+  const includeLanguageAlternates = hreflang && hasDistinctLocaleUrls
 
   return {
     title,
@@ -42,11 +46,11 @@ export function buildMetadata({
     authors: authors?.map((name) => ({ name })),
     alternates: {
       canonical,
-      ...(hreflang && {
+      ...(includeLanguageAlternates && {
         languages: {
-          'pt-BR': pageUrl(path, 'pt-BR'),
-          'en-US': pageUrl(path, 'en-US'),
-          'x-default': pageUrl(path, 'pt-BR'),
+          'pt-BR': portugueseUrl,
+          'en-US': englishUrl,
+          'x-default': portugueseUrl,
         },
       }),
     },
@@ -56,7 +60,9 @@ export function buildMetadata({
       url: canonical,
       siteName: SITE_NAME,
       locale: locale.replace('-', '_'),
-      alternateLocale: hreflang ? [otherLocale.replace('-', '_')] : undefined,
+      alternateLocale: includeLanguageAlternates
+        ? [otherLocale.replace('-', '_')]
+        : undefined,
       images: [{ url: imageUrl, alt: title }],
       ...(type === 'article'
         ? { type: 'article', publishedTime, modifiedTime, authors }

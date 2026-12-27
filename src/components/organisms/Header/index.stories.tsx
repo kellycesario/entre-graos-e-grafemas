@@ -1,7 +1,7 @@
 import { Header } from './index'
 import { Sprites } from '@/ions/Sprites'
+import { navigation } from '@/data/translations/layout'
 import { StoryFn } from '@storybook/react'
-import { disableTable } from '@/storybook-docs/argTypes'
 
 export default {
   title: 'Organisms/Header',
@@ -11,23 +11,7 @@ export default {
   },
   args: {
     locale: 'pt-BR',
-    navigationItems: [
-      { item: 'Início', href: '/' },
-      { item: 'eLinC', href: '/elinc' },
-      { item: 'Alegria', href: '/alegria' },
-      { item: 'Pesquisas', href: '/pesquisas' },
-      { item: 'Parcerias', href: '/parcerias' },
-      { item: 'Sobre mim', href: '/sobre-mim' },
-      { item: 'Contato', href: '/contato' },
-    ],
-  },
-  argTypes: {
-    locale: {
-      ...disableTable,
-    },
-    navigationItems: {
-      ...disableTable,
-    },
+    navigationItems: navigation['pt-BR'],
   },
   decorators: [
     (Story: StoryFn) => {
